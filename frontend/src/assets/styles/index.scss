@@ -1,0 +1,247 @@
+// 重置和基础样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f5f7fa;
+}
+
+// 变量
+$primary-color: #409eff;
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+$bg-dark: #1a1f2e;
+$bg-light: #f5f7fa;
+$sidebar-width: 220px;
+
+// 自定义滚动条
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(144, 147, 153, 0.3);
+  border-radius: 3px;
+  
+  &:hover {
+    background: rgba(144, 147, 153, 0.5);
+  }
+}
+
+// Element Plus 样式覆盖
+.el-button {
+  font-weight: 500;
+}
+
+.el-card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.el-dialog {
+  border-radius: 16px;
+  
+  .el-dialog__header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #ebeef5;
+    margin-right: 0;
+  }
+  
+  .el-dialog__body {
+    padding: 24px;
+  }
+  
+  .el-dialog__footer {
+    padding: 16px 24px;
+    border-top: 1px solid #ebeef5;
+  }
+}
+
+.el-table {
+  --el-table-border-color: #ebeef5;
+  
+  th.el-table__cell {
+    background-color: #fafafa;
+    font-weight: 600;
+    color: #303133;
+  }
+}
+
+.el-form-item__label {
+  font-weight: 500;
+}
+
+// 修复自动填充背景
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #303133 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+// 下拉选择箭头修复
+.el-select {
+  .el-input__suffix {
+    right: 12px !important;
+  }
+  
+  .el-input__inner {
+    padding-right: 35px !important;
+  }
+}
+
+// 树形选择修复
+.el-tree-select {
+  .el-select__suffix {
+    right: 12px;
+  }
+}
+
+// 页面标题
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 20px;
+}
+
+// 搜索表单
+.search-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+// 卡片头部
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #303133;
+  }
+}
+
+// 状态标签
+.status-tag {
+  &.active {
+    background: rgba(103, 194, 58, 0.1);
+    color: #67c23a;
+    border: none;
+  }
+  
+  &.inactive {
+    background: rgba(245, 108, 108, 0.1);
+    color: #f56c6c;
+    border: none;
+  }
+  
+  &.pending {
+    background: rgba(230, 162, 60, 0.1);
+    color: #e6a23c;
+    border: none;
+  }
+}
+
+// 操作按钮
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  
+  .el-button {
+    padding: 4px 8px;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  padding: 24px;
+  color: #fff;
+  
+  &.blue {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+  
+  &.green {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  }
+  
+  &.orange {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  }
+  
+  &.purple {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  }
+  
+  .stat-icon {
+    font-size: 40px;
+    opacity: 0.8;
+    margin-bottom: 16px;
+  }
+  
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+// 过渡动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-fade-enter-active {
+  transition: all 0.3s ease-out;
+}
+
+.slide-fade-leave-active {
+  transition: all 0.2s cubic-bezier(1, 0.5, 0.8, 1);
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}
