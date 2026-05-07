@@ -41,7 +41,5 @@ public class WebConfig implements WebMvcConfigurer {
                 .setViewName("forward:/index.html");
         registry.addViewController("/{path:[^\\.]*}")
                 .setViewName("forward:/index.html");
-        registry.addViewController("/**/{path:[^\\.]*}")
-                .setViewName("forward:/index.html");
     }
 }
